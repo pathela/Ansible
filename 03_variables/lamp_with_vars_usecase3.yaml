@@ -1,0 +1,32 @@
+- name: Uninstall LAMP stack
+  hosts: linuxhosts
+  remote_user: root 
+  
+  tasks:
+  - include_vars: variables.txt
+  - name: Stop apache2 service
+    service: 
+      name: "{{ apache_pkg }}"
+      state: stopped
+      enabled: yes
+
+  - name: Uninstall apache httpd
+    apt:
+      name: "{{ apache_pkg }}"
+      state: absent 
+  
+  - name: Stop mysql service
+    service: 
+      name: "{{ mysql_service }}" 
+      state: stopped
+      enabled: yes 
+    
+  - name: Uninstall mysql community edition
+    apt:
+      name: "{{ mysql_pkg }}"
+      state: absent
+  
+  - name: Uninstall PHP
+    apt:
+      name: "{{ php_pkgs }}"
+      state: absent

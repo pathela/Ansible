@@ -1,0 +1,22 @@
+- name: Installing webserver based on Os family
+  hosts: linuxhosts
+  remote_user: root 
+
+  tasks:
+  - name: Install nginx if it is Ubuntu
+    apt:
+      name: nginx 
+      state: present
+    when: ansible_os_family == "Debian"
+
+  - name: Install apache/httpd if it is RedHat
+    yum:
+      name: httpd
+      state: present 
+    when: ansible_os_family == "RedHat"
+      
+  - name: Install IIS if it is windows
+    win_feature:
+      name: Web-Server
+      state: present
+    when: ansible_os_family == "Windows"

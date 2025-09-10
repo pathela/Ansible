@@ -1,0 +1,28 @@
+- name: Uninstall multiple pkgs
+  hosts: linuxhosts
+  remote_user: root 
+
+  vars:
+    pkgs_to_uninstall:
+      - tree
+      - wget
+      - curl
+      - vim
+      - nginx
+    
+    services_list:
+      - sshd
+      - cron
+  
+  tasks:
+  - name: Uninstall pkgs 
+    apt:
+      name: "{{ item }}"
+      state: absent
+    with_items: "{{ pkgs_to_uninstall }}"
+  
+  - name: restart services 
+    service:
+      name: "{{ item }}"
+      state: restarted
+    with_items: "{{ services_list }}"

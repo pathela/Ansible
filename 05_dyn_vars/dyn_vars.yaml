@@ -1,0 +1,19 @@
+- name: creating hostname var using facts 
+  hosts: linuxhosts  
+  remote_user: root 
+
+  tasks:
+  - name: creating hostname dyn var using command module
+    command: 
+      cmd: hostname
+    register: hostname_var
+  
+  - name: print the value from the earlier var 
+    debug:
+      msg: "{{ hostname_var.stdout }}"
+  
+  - name: uninstall tree package from only client02
+    apt:
+      name: tree 
+      state: absent
+    when: hostname_var.stdout == "client02"
